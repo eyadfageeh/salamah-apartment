@@ -232,11 +232,12 @@ setTimeout(()=>$('hint').style.opacity=0,8000);
 // ---- videos and photo gallery below the tour ----
 document.querySelectorAll('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.to).scrollIntoView({behavior:calm?'auto':'smooth'})});
 const CL=[['walk3d','جولة مشي داخل الشقة'],['living','المعيشة والمطبخ'],['kitchen','المطبخ المفتوح'],['majlis','مجلس الاستقبال'],['sitting','غرفة الجلوس'],['wash','مغاسل الضيوف'],['master','غرفة النوم الرئيسية'],['mbath','الحمام الرئيسي'],['boys','غرفة الأولاد'],['girls','غرفة البنات'],['doll','الشقة من الأعلى']];
-$('film').src=VID('film');$('film').poster=SRC('poster','film');$('film').onerror=()=>{$('vids').hidden=true;document.querySelector('[data-to=vids]').hidden=true};
-CL.forEach(([k,t])=>{const f=document.createElement('figure');f.innerHTML=`<video controls playsinline preload="none" poster="${SRC('poster',k)}" src="${VID(k)}"></video><h3>${t}</h3>`;$('clips').append(f)});
+$('film').src=VID('film');$('film').dataset.p=SRC('poster','film');$('film').onerror=()=>{$('vids').hidden=true;document.querySelector('[data-to=vids]').hidden=true};
+CL.forEach(([k,t])=>{const f=document.createElement('figure');f.innerHTML=`<video controls playsinline preload="none" data-p="${SRC('poster',k)}" src="${VID(k)}"></video><h3>${t}</h3>`;$('clips').append(f)});
 document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>v!==e.target&&v.pause()),true);
 const G=[['living-1','المعيشة والمطبخ','living'],['kitchen-1','المطبخ المفتوح','kitchen'],['living-2','جدار التلفزيون','tv'],['majlis-1','مجلس الاستقبال','majlis'],['majlis-2','مجلس الاستقبال، جهة الباب','majlis'],['sitting-1','غرفة الجلوس','sitting'],['sitting-2','غرفة الجلوس، جهة الباب','sitting'],['hall-1','بهو الاستقبال','hall'],['wash-1','مغاسل الضيوف','wash'],['master-1','غرفة النوم الرئيسية','master'],['master-2','غرفة النوم الرئيسية، المدخل','master'],['closet-1','ممر الدواليب','closet'],['mbath-1','الحمام الرئيسي','mbath'],['boys-2','غرفة الأولاد','boys'],['boys-1','غرفة الأولاد، الجدار الأخضر','boys'],['girls-1','غرفة البنات','girls'],['girls-2','غرفة البنات، الدواليب','girls'],['sbath-1','الحمام المشترك','sbath']];
 G.forEach(([p,t,s])=>{const f=document.createElement('figure');f.innerHTML=`<img loading="lazy" alt="${t}" src="${SRC('photo',p)}"><h3>${t}</h3><button>ادخل الغرفة 360°</button>`;f.querySelector('button').onclick=()=>{stage.scrollIntoView({behavior:calm?'auto':'smooth'});go(s)};$('gal').append(f)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.poster=e.target.dataset.p;io.unobserve(e.target)}}),{rootMargin:'600px'});document.querySelectorAll('video').forEach(v=>io.observe(v));
 const jump=()=>{const t={videos:'vids',photos:'gals'}[location.hash.slice(1)];if(t)$(t).scrollIntoView({behavior:'instant'})};
 addEventListener('hashchange',jump);[100,700,1800].forEach(t=>setTimeout(jump,t));
 </script>
