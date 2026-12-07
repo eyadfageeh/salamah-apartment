@@ -1,0 +1,9 @@
+{
+  "name": "shorts-engine-tools",
+  "private": true,
+  "description": "Flag SVGs and the SVG renderer used to build flags/*.png",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "flag-icons": "^7.6.0"
+  }
+}

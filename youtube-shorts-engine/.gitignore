@@ -1,0 +1,6 @@
+flags/
+check/
+out/_*
+tools/node_modules/
+tools/package-lock.json
+__pycache__/
