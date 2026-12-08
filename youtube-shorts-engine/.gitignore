@@ -1,4 +1,4 @@
-flags/
+flags
 check/
 out/_*
 tools/node_modules/
